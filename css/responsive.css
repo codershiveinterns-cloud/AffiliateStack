@@ -1,0 +1,72 @@
+/* Responsive Layout Rules */
+
+@media (min-width: 1080px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .header-search-form {
+    display: flex;
+  }
+
+  .nav-submit-btn {
+    display: inline-flex;
+  }
+
+  .menu-toggle-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 1079px) {
+  .explore-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-panel {
+    position: static;
+  }
+
+  .detail-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-sidebar {
+    position: static;
+  }
+
+  .compare-promo,
+  .newsletter-box {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding-block: 2.75rem;
+  }
+
+  .hero {
+    padding-block: 3rem 2.5rem;
+  }
+
+  .compare-selector-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid.is-list-view .software-card {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

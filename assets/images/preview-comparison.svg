@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="Comparison and analytics scorecard diagram">
+  <rect width="800" height="460" rx="20" fill="#F8F7F4"/>
+  <rect x="28" y="28" width="744" height="404" rx="14" fill="#FFFFFF" stroke="#EAEAEA" stroke-width="2"/>
+  <rect x="56" y="56" width="220" height="16" rx="8" fill="#111111"/>
+  <rect x="56" y="84" width="320" height="10" rx="5" fill="#777777"/>
+  <rect x="56" y="124" width="688" height="46" rx="8" fill="#191919"/>
+  <rect x="76" y="141" width="120" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="296" y="141" width="96" height="12" rx="6" fill="#F97316"/>
+  <rect x="466" y="141" width="96" height="12" rx="6" fill="#EAEAEA"/>
+  <rect x="626" y="141" width="96" height="12" rx="6" fill="#EAEAEA"/>
+  <rect x="56" y="182" width="688" height="48" rx="8" fill="#F8F7F4"/>
+  <rect x="76" y="200" width="140" height="10" rx="5" fill="#191919"/>
+  <circle cx="344" cy="205" r="8" fill="#F97316"/>
+  <circle cx="514" cy="205" r="8" fill="#191919"/>
+  <circle cx="674" cy="205" r="8" fill="#777777"/>
+  <rect x="56" y="242" width="688" height="48" rx="8" fill="#FFFFFF" stroke="#EAEAEA"/>
+  <rect x="76" y="260" width="160" height="10" rx="5" fill="#191919"/>
+  <rect x="304" y="258" width="80" height="14" rx="7" fill="#FFF7ED" stroke="#F97316"/>
+  <rect x="474" y="258" width="80" height="14" rx="7" fill="#F8F7F4" stroke="#CCCCCC"/>
+  <rect x="634" y="258" width="80" height="14" rx="7" fill="#F8F7F4" stroke="#CCCCCC"/>
+  <rect x="56" y="302" width="688" height="48" rx="8" fill="#F8F7F4"/>
+  <rect x="76" y="320" width="128" height="10" rx="5" fill="#191919"/>
+  <rect x="304" y="320" width="80" height="10" rx="5" fill="#191919"/>
+  <rect x="474" y="320" width="80" height="10" rx="5" fill="#777777"/>
+  <rect x="634" y="320" width="80" height="10" rx="5" fill="#777777"/>
+  <rect x="56" y="366" width="170" height="36" rx="8" fill="#F97316"/>
+  <rect x="242" y="366" width="170" height="36" rx="8" fill="#111111"/>
+</svg>

@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="zapier monogram">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#F97316" stroke="#191919" stroke-width="2.5"/>
+  <circle cx="50" cy="14" r="4" fill="#F97316" opacity="0.85"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Inter, Manrope, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em" fill="#FFFFFF">ZP</text>
+</svg>

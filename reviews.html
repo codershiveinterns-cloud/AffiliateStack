@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
+  <title>Software Reviews &amp; Pros/Cons | AffiliateStack</title>
+  <meta name="description" content="Explore structured software reviews with star ratings, pros and cons, filter controls, and local frontend review submission.">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/affiliatestack.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Inter:wght@400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-logo">
+        <img src="assets/logos/affiliatestack.svg" alt="" width="34" height="34">
+        <span>Affiliate<span class="site-logo-accent">Stack</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore Software</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="reviews.html" aria-current="page">Reviews</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <search>
+          <form class="header-search-form" data-global-search-form action="explore.html" method="GET">
+            <label for="header-search" class="visually-hidden">Search software</label>
+            <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="header-search" name="q" placeholder="Search tools..." autocomplete="off">
+          </form>
+        </search>
+        <button type="button" class="icon-btn" data-open-wishlist aria-label="Open saved shortlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span class="count-pill" data-wishlist-count data-count="0">0</span>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span class="visually-hidden" data-theme-sr-text>Switch color theme</span>
+        </button>
+        <a href="submit-software.html" class="btn btn-primary btn-sm nav-submit-btn">Submit Software</a>
+        <button type="button" class="icon-btn menu-toggle-btn" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="drawer-sheet">
+      <div class="drawer-top">
+        <span class="site-logo">Affiliate<span class="site-logo-accent">Stack</span></span>
+        <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close navigation menu" autofocus>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore Software</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="reviews.html" aria-current="page">Reviews</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="submit-software.html">Submit Software</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Reviews</li>
+          </ol>
+        </nav>
+        <h1>Software Reviews &amp; Evaluations</h1>
+        <p>Filter structured pros, cons, and ratings for verified affiliate software, or add a review in your local browser session.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="disclosure-banner" style="margin-bottom:1.5rem;">
+          <strong>Demo Review Transparency:</strong>
+          <span>Initial reviews labeled "Demo Sample Review" are sample entries created for frontend UI evaluation—not third-party customer testimonials. Reviews you submit below are saved locally in your browser via localStorage.</span>
+        </div>
+
+        <div class="explore-layout">
+          <aside class="form-card" aria-labelledby="write-review-heading">
+            <h2 id="write-review-heading" style="margin:0 0 1rem;font-size:1.25rem;">Write a Review</h2>
+            <form id="write-review-form" class="form-grid" aria-labelledby="write-review-heading" novalidate>
+              <div class="field">
+                <label for="rev-software">Software Product <span aria-hidden="true">*</span></label>
+                <select id="rev-software" name="softwareId" required data-error="rev-software-err">
+                  <option value="">Select verified software...</option>
+                </select>
+                <span id="rev-software-err" class="error-msg">Please choose a software product.</span>
+              </div>
+
+              <div class="field">
+                <label for="rev-author">Your Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="rev-author" name="author" required autocomplete="name" placeholder="e.g. Jordan Patel" data-error="rev-author-err">
+                <span id="rev-author-err" class="error-msg">Please enter your name.</span>
+              </div>
+
+              <div class="field">
+                <label for="rev-role">Role or Team</label>
+                <input type="text" id="rev-role" name="role" placeholder="e.g. Growth Marketer, Web Agency">
+              </div>
+
+              <div class="field">
+                <label for="rev-rating">Star Rating <span aria-hidden="true">*</span></label>
+                <select id="rev-rating" name="rating" required data-error="rev-rating-err">
+                  <option value="">Choose rating...</option>
+                  <option value="5">5 Stars — Excellent</option>
+                  <option value="4">4 Stars — Strong</option>
+                  <option value="3">3 Stars — Balanced</option>
+                  <option value="2">2 Stars — Limited</option>
+                  <option value="1">1 Star — Needs Work</option>
+                </select>
+                <span id="rev-rating-err" class="error-msg">Please select a rating.</span>
+              </div>
+
+              <div class="field">
+                <label for="rev-title">Review Headline <span aria-hidden="true">*</span></label>
+                <input type="text" id="rev-title" name="title" required minlength="5" placeholder="Summarize your experience" data-error="rev-title-err">
+                <span id="rev-title-err" class="error-msg">Enter a headline of at least 5 characters.</span>
+              </div>
+
+              <div class="field">
+                <label for="rev-body">Detailed Evaluation <span aria-hidden="true">*</span></label>
+                <textarea id="rev-body" name="body" required minlength="20" placeholder="Share usability, pricing value, and affiliate portal notes..." data-error="rev-body-err"></textarea>
+                <span id="rev-body-err" class="error-msg">Please provide at least 20 characters.</span>
+              </div>
+
+              <div class="field">
+                <label for="rev-pros">Pros (one per line)</label>
+                <textarea id="rev-pros" name="pros" style="min-height:80px;" placeholder="Clean onboarding&#10;Transparent pricing"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="rev-cons">Cons (one per line)</label>
+                <textarea id="rev-cons" name="cons" style="min-height:80px;" placeholder="Higher renewal pricing"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg">Publish Review Locally</button>
+            </form>
+          </aside>
+
+          <div>
+            <div class="explore-toolbar">
+              <strong>Filter &amp; Sort Reviews</strong>
+              <div class="toolbar-controls">
+                <label for="review-software-filter" class="visually-hidden">Filter by software</label>
+                <select id="review-software-filter" class="control-input" style="min-height:40px;padding:0.4rem 0.75rem;width:auto;">
+                  <option value="">All Software</option>
+                </select>
+                <label for="review-rating-filter" class="visually-hidden">Minimum rating</label>
+                <select id="review-rating-filter" class="control-input" style="min-height:40px;padding:0.4rem 0.75rem;width:auto;">
+                  <option value="0">All Ratings</option>
+                  <option value="5">5 Stars Only</option>
+                  <option value="4">4+ Stars</option>
+                  <option value="3">3+ Stars</option>
+                </select>
+                <label for="review-sort-filter" class="visually-hidden">Sort reviews</label>
+                <select id="review-sort-filter" class="control-input" style="min-height:40px;padding:0.4rem 0.75rem;width:auto;">
+                  <option value="newest">Sort: Newest</option>
+                  <option value="highest">Sort: Highest Rated</option>
+                  <option value="lowest">Sort: Lowest Rated</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="reviews-list" style="display:grid;gap:1.15rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="site-logo" style="color:#ffffff;">
+            <img src="assets/logos/affiliatestack.svg" alt="" width="34" height="34">
+            <span>Affiliate<span class="site-logo-accent">Stack</span></span>
+          </a>
+          <p>Independent static directory helping founders, creators, and teams discover software backed by verified official affiliate, referral, and partner programs.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Directory</h3>
+          <ul>
+            <li><a href="explore.html">Explore Software</a></li>
+            <li><a href="categories.html">All 12 Categories</a></li>
+            <li><a href="compare.html">Compare Tools</a></li>
+            <li><a href="reviews.html">Software Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Resources &amp; Legal</h3>
+          <ul>
+            <li><a href="blog.html">Affiliate Guides</a></li>
+            <li><a href="submit-software.html">Submit Software</a></li>
+            <li><a href="about.html">Verification Policy</a></li>
+            <li><a href="about.html#excluded-programs">Discontinued Programs</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Popular Categories</h3>
+          <ul>
+            <li><a href="categories.html#cat-ai-tools">AI Tools</a></li>
+            <li><a href="categories.html#cat-seo-tools">SEO Tools</a></li>
+            <li><a href="categories.html#cat-web-hosting">Web Hosting</a></li>
+            <li><a href="categories.html#cat-crm-software">CRM Software</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>AffiliateStack — Pure Frontend Static Software Discovery Platform.</span>
+        <span>Disclosure: Verify live commission rates and eligibility directly on official vendor portals.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="compare-tray" class="floating-tray" hidden aria-label="Comparison tray">
+    <div class="tray-items" data-tray-items></div>
+    <div style="display:flex;gap:0.5rem;">
+      <a href="compare.html" class="btn btn-primary btn-sm" data-tray-go>Compare Selected</a>
+      <button type="button" class="btn btn-outline btn-sm" style="color:#ffffff;border-color:#525252;" data-tray-clear>Clear</button>
+    </div>
+  </div>
+
+  <dialog id="wishlist-dialog" class="wishlist-dialog" aria-labelledby="wishlist-title">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+      <h2 id="wishlist-title" style="margin:0;font-size:1.25rem;">Saved Software Shortlist</h2>
+      <button type="button" class="icon-btn" data-close-wishlist aria-label="Close shortlist">&times;</button>
+    </div>
+    <div data-wishlist-items></div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifications"></div>
+  <script defer src="js/software-data.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/wishlist.js"></script>
+  <script defer src="js/compare.js"></script>
+  <script defer src="js/search.js"></script>
+  <script defer src="js/filters.js"></script>
+  <script defer src="js/reviews.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
