@@ -18,6 +18,17 @@
   }
 }
 
+@media (min-width: 1080px) and (max-width: 1260px) {
+  .nav-links a {
+    padding: 0.48rem 0.55rem;
+    font-size: 0.86rem;
+  }
+
+  .header-search-form input {
+    width: 145px;
+  }
+}
+
 @media (max-width: 1079px) {
   .explore-layout {
     grid-template-columns: 1fr;

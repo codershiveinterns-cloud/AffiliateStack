@@ -369,6 +369,86 @@ textarea {
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
+.nav-affiliate-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-affiliate-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.44rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.nav-affiliate-wrap:hover .nav-affiliate-btn,
+.nav-affiliate-btn:focus-visible {
+  border-color: var(--accent);
+  background-color: var(--accent-tint);
+  color: var(--accent);
+}
+
+.nav-affiliate-tooltip {
+  position: absolute;
+  inset-block-start: calc(100% + 0.65rem);
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: 280px;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 120;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.nav-affiliate-tooltip::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline: 0;
+  height: 0.7rem;
+}
+
+.nav-affiliate-tooltip::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background-color: var(--bg-surface);
+  border-inline-start: 1px solid var(--border-color);
+  border-block-start: 1px solid var(--border-color);
+}
+
+.nav-affiliate-wrap:hover .nav-affiliate-tooltip,
+.nav-affiliate-wrap:focus-within .nav-affiliate-tooltip {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
 .header-actions {
   display: flex;
   align-items: center;
