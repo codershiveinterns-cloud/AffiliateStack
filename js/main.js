@@ -844,6 +844,210 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     Cookie Storage & Consent Popup Banner + Preferences Dialog
+     -------------------------------------------------------------------------- */
+  function initCookieConsent() {
+    const COOKIE_NAME = "affiliatestack_cookie_consent";
+    const MAX_AGE_SECONDS = 60 * 60 * 24 * 180; // 180 days
+    const prefix = getRootPrefix();
+
+    const readCookieValue = (name) => {
+      try {
+        const pair = document.cookie
+          .split("; ")
+          .find((row) => row.startsWith(`${name}=`));
+        return pair ? decodeURIComponent(pair.split("=").slice(1).join("=")) : null;
+      } catch {
+        return null;
+      }
+    };
+
+    const writeCookie = (name, value, maxAgeSeconds = MAX_AGE_SECONDS) => {
+      try {
+        document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${maxAgeSeconds}; SameSite=Lax`;
+      } catch {
+        // Fallback handled via localStorage for restricted contexts
+      }
+    };
+
+    const deleteCookie = (name) => {
+      try {
+        document.cookie = `${name}=; path=/; max-age=0; SameSite=Lax`;
+      } catch {
+        // Ignore
+      }
+    };
+
+    const getStoredConsent = () => {
+      try {
+        const fromCookie = readCookieValue(COOKIE_NAME);
+        if (fromCookie) return JSON.parse(fromCookie);
+        const fromStorage = localStorage.getItem(COOKIE_NAME);
+        if (fromStorage) return JSON.parse(fromStorage);
+      } catch {
+        return null;
+      }
+      return null;
+    };
+
+    const saveConsent = (prefs) => {
+      const payload = {
+        essential: true,
+        preferences: Boolean(prefs.preferences),
+        analytics: Boolean(prefs.analytics),
+        updatedAt: new Date().toISOString()
+      };
+      const serialized = JSON.stringify(payload);
+      writeCookie(COOKIE_NAME, serialized);
+      if (payload.preferences) {
+        writeCookie("affiliatestack_pref_cookies", "enabled");
+      } else {
+        deleteCookie("affiliatestack_pref_cookies");
+      }
+      if (payload.analytics) {
+        writeCookie("affiliatestack_analytics_cookies", "enabled");
+      } else {
+        deleteCookie("affiliatestack_analytics_cookies");
+      }
+      try {
+        localStorage.setItem(COOKIE_NAME, serialized);
+      } catch {
+        // Storage unavailable
+      }
+      return payload;
+    };
+
+    AS.cookies = { getStoredConsent, saveConsent };
+
+    const dialog = document.createElement("dialog");
+    dialog.id = "cookie-dialog";
+    dialog.className = "wishlist-dialog";
+    dialog.setAttribute("aria-labelledby", "cookie-dialog-title");
+    dialog.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+        <h2 id="cookie-dialog-title" style="margin:0;font-size:1.2rem;">Cookie Preferences</h2>
+        <button type="button" class="icon-btn" data-cookie-dialog-close aria-label="Close cookie preferences">&times;</button>
+      </div>
+      <p style="margin:0 0 1rem;font-size:0.9rem;color:var(--text-secondary);">
+        Manage how AffiliateStack uses browser cookies and local storage. Read full details in our
+        <a href="${prefix}privacy-policy.html" style="color:var(--accent);font-weight:600;text-decoration:underline;">Privacy Policy</a>.
+      </p>
+      <div style="display:grid;gap:0.75rem;margin-bottom:1.25rem;">
+        <div class="cookie-option-card">
+          <div>
+            <strong>Essential Cookies &amp; Storage</strong>
+            <span>Required for theme override, shortlist, comparison tray, and saving your cookie consent choice.</span>
+          </div>
+          <input type="checkbox" checked disabled aria-label="Essential cookies always active">
+        </div>
+        <label class="cookie-option-card" for="cookie-pref-toggle" style="cursor:pointer;">
+          <div>
+            <strong>Preference Cookies</strong>
+            <span>Remembers recently viewed software tools and directory layout preferences across visits.</span>
+          </div>
+          <input type="checkbox" id="cookie-pref-toggle">
+        </label>
+        <label class="cookie-option-card" for="cookie-analytics-toggle" style="cursor:pointer;">
+          <div>
+            <strong>Analytics &amp; Measurement Cookies</strong>
+            <span>Helps evaluate category popularity and page performance without selling personal data.</span>
+          </div>
+          <input type="checkbox" id="cookie-analytics-toggle">
+        </label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" data-cookie-reject>Reject Optional</button>
+        <button type="button" class="btn btn-dark btn-sm" data-cookie-save>Save Preferences</button>
+        <button type="button" class="btn btn-primary btn-sm" data-cookie-accept>Accept All</button>
+      </div>
+    `;
+    document.body.append(dialog);
+
+    const banner = document.createElement("aside");
+    banner.id = "cookie-banner";
+    banner.className = "cookie-banner";
+    banner.setAttribute("aria-label", "Cookie consent notice");
+    banner.innerHTML = `
+      <div class="cookie-banner-head">
+        <h2>We Use Cookies</h2>
+        <span class="badge badge-affiliate">Privacy Control</span>
+      </div>
+      <p>
+        AffiliateStack uses essential cookies to keep your shortlist, theme, and comparison tray working, plus optional preference and measurement cookies. View our
+        <a href="${prefix}privacy-policy.html">Privacy Policy</a>.
+      </p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-cookie-accept>Accept All</button>
+        <button type="button" class="btn btn-outline btn-sm" data-cookie-reject>Reject Optional</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-cookie-open-settings>Cookie Settings</button>
+      </div>
+    `;
+
+    const existing = getStoredConsent();
+    banner.hidden = Boolean(existing);
+    document.body.append(banner);
+
+    const prefCheckbox = dialog.querySelector("#cookie-pref-toggle");
+    const analyticsCheckbox = dialog.querySelector("#cookie-analytics-toggle");
+
+    const openSettingsDialog = () => {
+      const current = getStoredConsent() || { preferences: true, analytics: false };
+      prefCheckbox.checked = Boolean(current.preferences);
+      analyticsCheckbox.checked = Boolean(current.analytics);
+      dialog.showModal();
+    };
+
+    const handleDecision = (prefs, toastMsg) => {
+      saveConsent(prefs);
+      banner.hidden = true;
+      if (dialog.open) dialog.close();
+      showToast(toastMsg);
+    };
+
+    document.querySelectorAll("[data-cookie-accept]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        handleDecision({ preferences: true, analytics: true }, "Accepted all cookies.");
+      });
+    });
+
+    document.querySelectorAll("[data-cookie-reject]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        handleDecision({ preferences: false, analytics: false }, "Saved essential-only cookie preference.");
+      });
+    });
+
+    dialog.querySelector("[data-cookie-save]").addEventListener("click", () => {
+      handleDecision(
+        { preferences: prefCheckbox.checked, analytics: analyticsCheckbox.checked },
+        "Saved your custom cookie preferences."
+      );
+    });
+
+    dialog.querySelector("[data-cookie-dialog-close]").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    banner.querySelector("[data-cookie-open-settings]").addEventListener("click", openSettingsDialog);
+
+    const footerButtons = document.querySelectorAll("[data-open-cookie-settings]");
+    if (footerButtons.length) {
+      footerButtons.forEach((btn) => btn.addEventListener("click", openSettingsDialog));
+    } else {
+      const footerBottom = document.querySelector(".footer-bottom");
+      if (footerBottom) {
+        const footerBtn = document.createElement("button");
+        footerBtn.type = "button";
+        footerBtn.className = "footer-cookie-btn";
+        footerBtn.setAttribute("data-open-cookie-settings", "");
+        footerBtn.textContent = "Cookie Settings";
+        footerBtn.addEventListener("click", openSettingsDialog);
+        footerBottom.append(footerBtn);
+      }
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initMobileDrawer();
@@ -869,6 +1073,7 @@
     initAboutPage();
     initSubmitSoftwarePage();
     initContactPage();
+    initCookieConsent();
 
     syncWishlistUI();
     syncCompareUI();

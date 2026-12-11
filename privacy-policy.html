@@ -121,15 +121,16 @@
         </article>
 
         <article class="form-card" style="display:grid;gap:0.75rem;">
-          <h2 style="margin:0;font-size:1.25rem;">2. Information Stored Locally in Your Browser</h2>
-          <p style="margin:0;color:var(--text-secondary);">To support interactive directory features without a backend server, AffiliateStack stores preferences and test entries exclusively inside your browser's <code>localStorage</code>:</p>
+          <h2 style="margin:0;font-size:1.25rem;">2. Cookies, Consent Popup &amp; Local Browser Storage</h2>
+          <p style="margin:0;color:var(--text-secondary);">AffiliateStack displays a cookie consent popup on your first visit and uses browser cookies plus <code>localStorage</code> to remember your preferences without a backend server:</p>
           <ul style="margin:0;padding-inline-start:1.25rem;color:var(--text-secondary);display:grid;gap:0.4rem;">
+            <li><strong>Cookie Consent &amp; Preference Cookies (<code>affiliatestack_cookie_consent</code>, <code>affiliatestack_pref_cookies</code>, <code>affiliatestack_analytics_cookies</code>):</strong> Store your consent choices (Essential, Preferences, Analytics) for up to 180 days. You can update these anytime using the <strong>Cookie Settings</strong> button in the footer.</li>
             <li><strong>Theme Preference (<code>color-scheme</code>):</strong> Saved only when you manually override your operating system's light or dark theme.</li>
             <li><strong>Saved Shortlist &amp; Comparison Tray (<code>affiliatestack_wishlist</code>, <code>affiliatestack_compare</code>):</strong> Remembers software tools you bookmark or select for side-by-side comparison.</li>
             <li><strong>Recently Viewed Products (<code>affiliatestack_recent</code>):</strong> Tracks up to 6 detail pages you recently visited on this device.</li>
-            <li><strong>Local Reviews, Newsletter &amp; Software Submissions (<code>affiliatestack_user_reviews</code>, <code>affiliatestack_newsletter_email</code>, <code>affiliatestack_submissions</code>):</strong> Forms on the Reviews, Homepage Newsletter, and Submit Software pages store entries locally in your browser for frontend testing and are not transmitted to an external server.</li>
+            <li><strong>Local Reviews, Newsletter &amp; Software Submissions (<code>affiliatestack_user_reviews</code>, <code>affiliatestack_newsletter_email</code>, <code>affiliatestack_submissions</code>):</strong> Forms on the Reviews, Homepage Newsletter, and Submit Software pages store entries locally in your browser for frontend testing and open prefilled drafts in your default email app.</li>
           </ul>
-          <p style="margin:0;color:var(--text-secondary);">You can clear all stored items at any time by clearing site data or local storage in your browser settings.</p>
+          <p style="margin:0;color:var(--text-secondary);">You can clear all cookies and stored items at any time via your browser settings or the footer <strong>Cookie Settings</strong> control.</p>
         </article>
 
         <article class="form-card" style="display:grid;gap:0.75rem;">
@@ -153,7 +154,7 @@
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1.25rem;color:var(--text-secondary);">
             <div style="flex:1 1 320px;display:grid;gap:0.35rem;">
               <strong style="color:var(--text-primary);">Vikrant Janardhan Gawli</strong>
-              <span>S/O Janardhan Gawli, N L B -1 -24 -3 LIG Colony Shatkar Onwers Association, Sector 10, Near Bhavani, Thane, Maharashtra, 400706</span>
+              <span>N L B -1 -24 -3 LIG Colony Shatkar Onwers Association, Sector 10, Near Bhavani, Thane, Maharashtra, 400706</span>
             </div>
             <div style="margin-inline-start:auto;display:grid;gap:0.35rem;text-align:right;">
               <span>support@affiliatestack.site</span>
@@ -193,6 +194,7 @@
             <li><a href="contact.html">Contact Us</a></li>
             <li><a href="privacy-policy.html">Privacy Policy</a></li>
             <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><button type="button" class="footer-cookie-link" data-open-cookie-settings>Cookie Settings</button></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -208,6 +210,7 @@
       <div class="footer-bottom">
         <span>AffiliateStack — Pure Frontend Static Software Discovery Platform.</span>
         <span>Disclosure: Verify live commission rates and eligibility directly on official vendor portals.</span>
+        <button type="button" class="footer-cookie-btn" data-open-cookie-settings>Cookie Settings</button>
       </div>
     </div>
   </footer>
