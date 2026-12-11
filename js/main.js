@@ -735,6 +735,53 @@
     renderSubmissions();
   }
 
+  function initContactPage() {
+    const form = document.getElementById("contact-form");
+    const statusBox = document.getElementById("contact-confirmation");
+    if (!form) return;
+
+    const CONTACT_KEY = "affiliatestack_contact_messages";
+    setupAccessibleValidation(form);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector(":invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const entry = {
+        id: `msg-${Date.now()}`,
+        name: String(data.get("name")).trim(),
+        email: String(data.get("email")).trim(),
+        subject: String(data.get("subject")).trim(),
+        message: String(data.get("message")).trim(),
+        sentAt: new Date().toISOString()
+      };
+
+      try {
+        const raw = localStorage.getItem(CONTACT_KEY);
+        const existing = raw ? JSON.parse(raw) : [];
+        const updated = [entry, ...(Array.isArray(existing) ? existing : [])];
+        localStorage.setItem(CONTACT_KEY, JSON.stringify(updated));
+      } catch {
+        // Storage unavailable
+      }
+
+      if (statusBox) {
+        statusBox.hidden = false;
+        statusBox.innerHTML = `
+          <strong>Message Recorded Locally</strong>
+          <p style="margin:0.4rem 0 0;">Thank you, ${entry.name}. Your inquiry has been saved in your browser's localStorage for this static demo. For direct communication, reach out to support@affiliatestack.site.</p>`;
+      }
+
+      form.reset();
+      showToast("Contact message recorded locally.");
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initMobileDrawer();
@@ -759,6 +806,7 @@
     initBlogPage();
     initAboutPage();
     initSubmitSoftwarePage();
+    initContactPage();
 
     syncWishlistUI();
     syncCompareUI();

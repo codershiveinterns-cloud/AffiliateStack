@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch{}</script>
+  <title>Contact Us | AffiliateStack</title>
+  <meta name="description" content="Contact AffiliateStack regarding verified software affiliate programs, directory corrections, or general inquiries.">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/affiliatestack.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Inter:wght@400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-logo">
+        <img src="assets/logos/affiliatestack.svg" alt="" width="34" height="34">
+        <span>Affiliate<span class="site-logo-accent">Stack</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore Software</a></li>
+          <li><a href="categories.html">Categories</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="nav-affiliate-wrap">
+            <button type="button" class="nav-affiliate-btn" aria-describedby="nav-affiliate-tip">Affiliate</button>
+            <div id="nav-affiliate-tip" class="nav-affiliate-tooltip" role="tooltip">
+              some links on this website is Affiliate links. we may earn a commission at no extra cost to you. Our content remains independent and research based
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <search>
+          <form class="header-search-form" data-global-search-form action="explore.html" method="GET">
+            <label for="header-search" class="visually-hidden">Search software</label>
+            <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="header-search" name="q" placeholder="Search tools..." autocomplete="off">
+          </form>
+        </search>
+        <button type="button" class="icon-btn" data-open-wishlist aria-label="Open saved shortlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span class="count-pill" data-wishlist-count data-count="0">0</span>
+        </button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span class="visually-hidden" data-theme-sr-text>Switch color theme</span>
+        </button>
+        <a href="submit-software.html" class="btn btn-primary btn-sm nav-submit-btn">Submit Software</a>
+        <button type="button" class="icon-btn menu-toggle-btn" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="drawer-sheet">
+      <div class="drawer-top">
+        <span class="site-logo">Affiliate<span class="site-logo-accent">Stack</span></span>
+        <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close navigation menu" autofocus>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore Software</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+        <li><a href="submit-software.html">Submit Software</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Contact Us</li>
+          </ol>
+        </nav>
+        <h1>Contact Us</h1>
+        <p>Reach out regarding verified software listings, affiliate program updates, or directory questions.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="display:grid;gap:1.5rem;">
+        <div class="form-card" id="contact-details">
+          <h2 style="margin:0 0 0.75rem;font-size:1.35rem;">Contact Details</h2>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1.25rem;color:var(--text-secondary);">
+            <div style="flex:1 1 320px;display:grid;gap:0.35rem;">
+              <strong style="color:var(--text-primary);">Vikrant Janardhan Gawli</strong>
+              <span>S/O Janardhan Gawli, N L B -1 -24 -3 LIG Colony Shatkar Onwers Association, Sector 10, Near Bhavani, Thane, Maharashtra, 400706</span>
+            </div>
+            <div style="margin-inline-start:auto;display:grid;gap:0.35rem;text-align:right;">
+              <span>support@affiliatestack.site</span>
+              <span>+91 98214 63829</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2 style="margin:0 0 1rem;font-size:1.25rem;">Send a Message</h2>
+          <div id="contact-confirmation" class="disclosure-banner" hidden style="margin-bottom:1.25rem;"></div>
+
+          <form id="contact-form" class="form-grid" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-name">Your Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="contact-name" name="name" required autocomplete="name" placeholder="Full name" data-error="contact-name-err">
+                <span id="contact-name-err" class="error-msg">Please enter your name.</span>
+              </div>
+              <div class="field">
+                <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+                <input type="email" id="contact-email" name="email" required autocomplete="email" placeholder="support@affiliatestack.site" data-error="contact-email-err">
+                <span id="contact-email-err" class="error-msg">Please enter a valid email address.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+              <input type="text" id="contact-subject" name="subject" required minlength="4" placeholder="Program correction, listing question, or feedback" data-error="contact-subject-err">
+              <span id="contact-subject-err" class="error-msg">Please enter a subject of at least 4 characters.</span>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" required minlength="15" placeholder="Write your message here..." data-error="contact-message-err"></textarea>
+              <span id="contact-message-err" class="error-msg">Please write at least 15 characters.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="site-logo" style="color:#ffffff;">
+            <img src="assets/logos/affiliatestack.svg" alt="" width="34" height="34">
+            <span>Affiliate<span class="site-logo-accent">Stack</span></span>
+          </a>
+          <p>Independent static directory helping founders, creators, and teams discover software backed by verified official affiliate, referral, and partner programs.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Directory</h3>
+          <ul>
+            <li><a href="explore.html">Explore Software</a></li>
+            <li><a href="categories.html">All 12 Categories</a></li>
+            <li><a href="compare.html">Compare Tools</a></li>
+            <li><a href="reviews.html">Software Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Resources &amp; Legal</h3>
+          <ul>
+            <li><a href="blog.html">Affiliate Guides</a></li>
+            <li><a href="submit-software.html">Submit Software</a></li>
+            <li><a href="about.html">Verification Policy</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Popular Categories</h3>
+          <ul>
+            <li><a href="categories.html#cat-ai-tools">AI Tools</a></li>
+            <li><a href="categories.html#cat-seo-tools">SEO Tools</a></li>
+            <li><a href="categories.html#cat-web-hosting">Web Hosting</a></li>
+            <li><a href="categories.html#cat-crm-software">CRM Software</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>AffiliateStack — Pure Frontend Static Software Discovery Platform.</span>
+        <span>Disclosure: Verify live commission rates and eligibility directly on official vendor portals.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="compare-tray" class="floating-tray" hidden aria-label="Comparison tray">
+    <div class="tray-items" data-tray-items></div>
+    <div style="display:flex;gap:0.5rem;">
+      <a href="compare.html" class="btn btn-primary btn-sm" data-tray-go>Compare Selected</a>
+      <button type="button" class="btn btn-outline btn-sm" style="color:#ffffff;border-color:#525252;" data-tray-clear>Clear</button>
+    </div>
+  </div>
+
+  <dialog id="wishlist-dialog" class="wishlist-dialog" aria-labelledby="wishlist-title">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+      <h2 id="wishlist-title" style="margin:0;font-size:1.25rem;">Saved Software Shortlist</h2>
+      <button type="button" class="icon-btn" data-close-wishlist aria-label="Close shortlist">&times;</button>
+    </div>
+    <div data-wishlist-items></div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifications"></div>
+  <script defer src="js/software-data.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/wishlist.js"></script>
+  <script defer src="js/compare.js"></script>
+  <script defer src="js/search.js"></script>
+  <script defer src="js/filters.js"></script>
+  <script defer src="js/reviews.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
