@@ -155,9 +155,28 @@
           // Storage unavailable
         }
 
+        const sw = SOFTWARE_CATALOG.find((s) => s.id === newReview.softwareId);
+        if (AS.email?.redirectToDefaultEmail) {
+          AS.email.redirectToDefaultEmail(`Software Review Submission: ${sw ? sw.name : newReview.softwareId}`, [
+            "Hello AffiliateStack Team,",
+            "",
+            `Software: ${sw ? sw.name : newReview.softwareId}`,
+            `Reviewer: ${newReview.author}`,
+            `Role / Team: ${newReview.role}`,
+            `Rating: ${newReview.rating}/5`,
+            `Headline: ${newReview.title}`,
+            "",
+            "Evaluation:",
+            newReview.body,
+            "",
+            `Pros: ${newReview.pros.join(", ")}`,
+            `Cons: ${newReview.cons.join(", ")}`
+          ]);
+        }
+
         form.reset();
         renderList();
-        if (notify) notify("Review saved locally to your browser session.");
+        if (notify) notify("Review saved locally and prefilled in your email app.");
       });
     }
 

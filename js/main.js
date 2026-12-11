@@ -16,6 +16,26 @@
   const { initExploreFilters } = AS.filters;
   const { initReviewsPage, getAllReviews, renderReviewCard } = AS.reviews;
 
+  const SUPPORT_EMAIL = "support@affiliatestack.site";
+
+  function buildMailtoUrl(subject, lines) {
+    const body = lines.filter(Boolean).join("\n");
+    return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function redirectToDefaultEmail(subject, lines) {
+    const mailtoUrl = buildMailtoUrl(subject, lines);
+    const link = document.createElement("a");
+    link.href = mailtoUrl;
+    link.style.display = "none";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    return mailtoUrl;
+  }
+
+  AS.email = { buildMailtoUrl, redirectToDefaultEmail };
+
   let toastRegion;
   let liveAnnouncer;
 
@@ -313,8 +333,14 @@
         } catch {
           // ignore storage error
         }
+        redirectToDefaultEmail("Newsletter Subscription Request", [
+          "Hello AffiliateStack Team,",
+          "",
+          "Please subscribe my email to weekly verified software & affiliate program updates:",
+          `Subscriber Email: ${email}`
+        ]);
         form.reset();
-        showToast(`Subscribed ${email} to weekly verified program updates.`);
+        showToast(`Opening your email app for ${email}...`);
       });
     });
   }
@@ -720,16 +746,37 @@
         // Storage unavailable
       }
 
+      const mailtoUrl = redirectToDefaultEmail(`Software Program Submission: ${entry.name}`, [
+        "Hello AffiliateStack Team,",
+        "",
+        "Please review the following software submission:",
+        `Software Name: ${entry.name}`,
+        `Category: ${entry.category}`,
+        `Official Website: ${entry.officialUrl}`,
+        `Affiliate / Partner Program URL: ${entry.affiliateUrl}`,
+        `Program Type: ${entry.programType}`,
+        `Pricing Model: ${entry.pricingModel}`,
+        `Logo URL: ${entry.logoUrl || "Not provided"}`,
+        `Partner Contact Email: ${entry.contactEmail}`,
+        "",
+        "Description:",
+        entry.description
+      ]);
+
       if (statusBox) {
+        const safeName = AS.reviews.escapeHTML(entry.name);
         statusBox.hidden = false;
         statusBox.innerHTML = `
-          <strong>Submission Recorded Locally for ${entry.name}</strong>
-          <p style="margin:0.4rem 0 0;">Because AffiliateStack runs as a static frontend directory, this submission has been stored temporarily in your browser's localStorage. Live directory inclusion requires manual verification of the official affiliate/partner URL and eligibility rules.</p>`;
+          <div>
+            <strong>Opening Your Default Email App for ${safeName}</strong>
+            <p style="margin:0.4rem 0 0.65rem;">Your software details have been prefilled into your system email client addressed to ${SUPPORT_EMAIL} and saved locally in this browser.</p>
+            <a href="${mailtoUrl}" class="btn btn-primary btn-sm">Open Email App Again</a>
+          </div>`;
       }
 
       form.reset();
       renderSubmissions();
-      showToast(`Recorded ${entry.name} locally for manual verification.`);
+      showToast(`Opening your email app with ${entry.name} details prefilled.`);
     });
 
     renderSubmissions();
@@ -770,15 +817,30 @@
         // Storage unavailable
       }
 
+      const mailtoUrl = redirectToDefaultEmail(`Contact Inquiry: ${entry.subject}`, [
+        "Hello AffiliateStack Team,",
+        "",
+        `Name: ${entry.name}`,
+        `Email: ${entry.email}`,
+        `Subject: ${entry.subject}`,
+        "",
+        "Message:",
+        entry.message
+      ]);
+
       if (statusBox) {
+        const safeName = AS.reviews.escapeHTML(entry.name);
         statusBox.hidden = false;
         statusBox.innerHTML = `
-          <strong>Message Recorded Locally</strong>
-          <p style="margin:0.4rem 0 0;">Thank you, ${entry.name}. Your inquiry has been saved in your browser's localStorage for this static demo. For direct communication, reach out to support@affiliatestack.site.</p>`;
+          <div>
+            <strong>Opening Your Default Email App</strong>
+            <p style="margin:0.4rem 0 0.65rem;">Thank you, ${safeName}. Your message details have been prefilled in your system email client addressed to ${SUPPORT_EMAIL} and saved locally in this browser.</p>
+            <a href="${mailtoUrl}" class="btn btn-primary btn-sm">Open Email App Again</a>
+          </div>`;
       }
 
       form.reset();
-      showToast("Contact message recorded locally.");
+      showToast("Opening your email app with message details prefilled.");
     });
   }
 
