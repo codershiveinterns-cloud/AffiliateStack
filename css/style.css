@@ -1143,6 +1143,12 @@ dialog.mobile-drawer::backdrop {
   width: 100%;
 }
 
+.blog-cover.is-contain {
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 0.75rem;
+}
+
 .stars {
   display: inline-flex;
   align-items: center;

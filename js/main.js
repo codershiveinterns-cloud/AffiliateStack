@@ -619,18 +619,33 @@
             <span class="card-category-label">${post.published} · ${post.readTime}</span>
           </div>
           <h2 style="margin:0;font-family:var(--font-display);font-size:clamp(1.4rem,2.4vw,1.9rem);">${post.title}</h2>
-          <img src="${post.image}" alt="" class="blog-cover" style="max-height:280px;">
+          <img src="${post.image}" alt="${post.title}" class="blog-cover ${post.imageFit === "contain" ? "is-contain" : ""}" style="max-height:280px;">
           ${post.sections.map((p) => `<p style="margin:0;color:var(--text-secondary);">${p}</p>`).join("")}
-          <div style="padding-top:0.75rem;border-top:1px solid var(--border-color);">
-            <strong style="display:block;margin-bottom:0.6rem;">Verified Programs Referenced in This Guide:</strong>
-            <div class="chip-list">
-              ${related
-                .map(
-                  (sw) => `<a href="software/software-detail.html?id=${encodeURIComponent(sw.id)}" class="chip">${sw.name} (${sw.programType})</a>`
-                )
-                .join("")}
-            </div>
-          </div>
+          ${
+            post.buyNowUrl
+              ? `<div class="disclosure-banner">
+                  <strong>Affiliate Link Disclosure:</strong>
+                  <span>Clicking Buy Now redirects to the official 2Checkout storefront for this product. We may earn a commission at no extra cost to you.</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+                  <a href="${post.buyNowUrl}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-primary btn-lg">${post.buyNowLabel || "Buy Now"}</a>
+                </div>`
+              : ""
+          }
+          ${
+            related.length
+              ? `<div style="padding-top:0.75rem;border-top:1px solid var(--border-color);">
+                  <strong style="display:block;margin-bottom:0.6rem;">Verified Programs Referenced in This Guide:</strong>
+                  <div class="chip-list">
+                    ${related
+                      .map(
+                        (sw) => `<a href="software/software-detail.html?id=${encodeURIComponent(sw.id)}" class="chip">${sw.name} (${sw.programType})</a>`
+                      )
+                      .join("")}
+                  </div>
+                </div>`
+              : ""
+          }
         </article>`;
       reader.scrollIntoView({ behavior: "smooth", block: "start" });
     };
@@ -638,14 +653,21 @@
     grid.innerHTML = BLOG_POSTS.map(
       (post) => `
       <article class="blog-card">
-        <img src="${post.image}" alt="" class="blog-cover" loading="lazy">
+        <img src="${post.image}" alt="${post.title}" class="blog-cover ${post.imageFit === "contain" ? "is-contain" : ""}" loading="lazy">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
           <span class="badge badge-affiliate">${post.category}</span>
           <span class="card-category-label">${post.readTime}</span>
         </div>
         <h3 style="margin:0;font-size:1.1rem;">${post.title}</h3>
         <p style="margin:0;color:var(--text-secondary);font-size:0.92rem;">${post.excerpt}</p>
-        <button type="button" class="btn btn-outline btn-sm" data-read-post="${post.id}">Read Editorial Guide</button>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto;">
+          <button type="button" class="btn btn-outline btn-sm" data-read-post="${post.id}">Read Editorial Guide</button>
+          ${
+            post.buyNowUrl
+              ? `<a href="${post.buyNowUrl}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-primary btn-sm">${post.buyNowLabel || "Buy Now"}</a>`
+              : ""
+          }
+        </div>
       </article>`
     ).join("");
 

@@ -1165,6 +1165,25 @@ const DEMO_REVIEWS = [
 
 const BLOG_POSTS = [
   {
+    id: "wise-care-365-pro-guide",
+    slug: "wise-care-365-pro-guide",
+    category: "PC Optimization & Utilities",
+    readTime: "5 min read",
+    published: "2026-12-22",
+    title: "Wise Care 365 Pro (Lifetime License / 3 PCs): System Cleanup & Review",
+    excerpt: "Explore how Wise Care 365 Pro optimizes Windows performance with deep system cleanup, startup tuning, privacy protection, and a 60-day money-back guarantee.",
+    image: "assets/images/wise-care-365-pro-box.png",
+    imageFit: "contain",
+    buyNowUrl: "https://secure.2checkout.com/order/checkout.php?PRODS=4570742&QTY=1&AFFILIATE=260032&CART=1",
+    buyNowLabel: "Buy Now",
+    relatedIds: [],
+    sections: [
+      "Wise Care 365 Pro by WiseCleaner is an all-in-one Windows PC optimization and maintenance utility designed for cleaning junk files, repairing invalid registry entries, managing startup programs, and accelerating system boot times.",
+      "The Wise Care 365 Pro Lifetime license covers up to 3 PCs with automatic background cleanup, real-time system protection, disk defragmentation, and deep privacy trace removal without recurring annual subscription renewals.",
+      "Orders are processed directly through WiseCleaner's official 2Checkout (Verifone) storefront and backed by a 60-day money-back guarantee alongside 24/7 customer support. Click Buy Now below to proceed to the official checkout page."
+    ]
+  },
+  {
     id: "best-affiliate-software",
     slug: "best-affiliate-software",
     category: "Best Affiliate Software",
@@ -1172,7 +1191,7 @@ const BLOG_POSTS = [
     published: "2026-11-28",
     title: "How to Evaluate B2B SaaS Affiliate Programs Before Applying",
     excerpt: "Learn how to distinguish Affiliate, Referral, and Partner programs, verify official network portals, and avoid promoting discontinued offers.",
-    image: "assets/images/preview-portal.svg",
+    image: "assets/images/blog-affiliate-eval.jpg",
     relatedIds: ["semrush", "hubspot", "shopify", "monday"],
     sections: [
       "Always verify whether a software vendor runs an open Affiliate Program (such as Impact or PartnerStack), a customer Referral Program (credits or storage), or an agency-only Partner Program.",
@@ -1188,7 +1207,7 @@ const BLOG_POSTS = [
     published: "2026-11-22",
     title: "Verified AI Software Affiliate Programs for Content & Productivity Creators",
     excerpt: "Compare verified AI tools—Grammarly, Jasper, Writesonic, and Surfer SEO—by trial access, pricing structure, and target audience fit.",
-    image: "assets/images/preview-workflow.svg",
+    image: "assets/images/blog-ai-tools.jpg",
     relatedIds: ["grammarly", "jasper", "writesonic", "surferseo"],
     sections: [
       "AI writing and editing software splits into everyday assistants like Grammarly (freemium across browsers) and dedicated marketing suites like Jasper and Writesonic.",
@@ -1204,7 +1223,7 @@ const BLOG_POSTS = [
     published: "2026-11-16",
     title: "SEO Affiliate Landscape: Why Primary Verification Matters",
     excerpt: "Explore verified SEO platforms including Semrush and Surfer SEO, plus why discontinued programs must be excluded from active directories.",
-    image: "assets/images/preview-comparison.svg",
+    image: "assets/images/blog-seo-analytics.jpg",
     relatedIds: ["semrush", "surferseo", "writesonic"],
     sections: [
       "SEO software carries high recurring value for agencies and content teams, but affiliate availability shifts over time. For instance, Ahrefs discontinued its public affiliate program.",
@@ -1220,7 +1239,7 @@ const BLOG_POSTS = [
     published: "2026-11-10",
     title: "Hostinger vs. Kinsta vs. WP Engine: Matching Hosting to Reader Budgets",
     excerpt: "Break down shared introductory hosting, Google Cloud managed WordPress, and developer cloud infrastructure across verified affiliate programs.",
-    image: "assets/images/preview-workspace.svg",
+    image: "assets/images/blog-web-hosting.jpg",
     relatedIds: ["hostinger", "kinsta", "wpengine", "digitalocean"],
     sections: [
       "Readers launching a first site often prefer Hostinger's lower multi-year introductory plans and 30-day refund policy, whereas growing publishers benefit from Kinsta's managed Google Cloud containers.",
@@ -1236,7 +1255,7 @@ const BLOG_POSTS = [
     published: "2026-11-04",
     title: "How to Build Honest Side-by-Side Software Comparisons That Convert",
     excerpt: "Structure comparisons around pricing models, trial friction, platform support, and verified program disclosures.",
-    image: "assets/images/preview-comparison.svg",
+    image: "assets/images/blog-software-compare.jpg",
     relatedIds: ["hubspot", "pipedrive", "getresponse", "aweber"],
     sections: [
       "Effective comparisons match tools solving the same job: HubSpot vs. Pipedrive for CRM pipelines, or GetResponse vs. AWeber for email marketing.",
@@ -1252,7 +1271,7 @@ const BLOG_POSTS = [
     published: "2026-10-29",
     title: "Affiliate vs. Referral vs. Partner Programs: Understanding SaaS Structures",
     excerpt: "A practical guide to how software companies structure publisher affiliates, customer credit referrals, and agency partner tiers.",
-    image: "assets/images/preview-portal.svg",
+    image: "assets/images/blog-partner-programs.jpg",
     relatedIds: ["dropbox", "zapier", "proton", "webflow"],
     sections: [
       "Affiliate Programs pay publishers through tracking networks such as Impact, PartnerStack, ShareASale, or Partnerize for qualified referrals.",
