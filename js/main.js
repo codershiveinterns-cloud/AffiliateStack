@@ -622,13 +622,22 @@
           <img src="${post.image}" alt="${post.title}" class="blog-cover ${post.imageFit === "contain" ? "is-contain" : ""}" style="max-height:280px;">
           ${post.sections.map((p) => `<p style="margin:0;color:var(--text-secondary);">${p}</p>`).join("")}
           ${
-            post.buyNowUrl
+            post.buyNowUrl || post.readMoreUrl
               ? `<div class="disclosure-banner">
                   <strong>Affiliate Link Disclosure:</strong>
                   <span>${post.disclosureText || "Clicking Buy Now redirects to the official 2Checkout storefront for this product. We may earn a commission at no extra cost to you."}</span>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
-                  <a href="${post.buyNowUrl}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-primary btn-lg">${post.buyNowLabel || "Buy Now"}</a>
+                  ${
+                    post.readMoreUrl
+                      ? `<a href="${post.readMoreUrl}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-outline btn-lg">${post.readMoreLabel || "Read More"}</a>`
+                      : ""
+                  }
+                  ${
+                    post.buyNowUrl
+                      ? `<a href="${post.buyNowUrl}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-primary btn-lg">${post.buyNowLabel || "Buy Now"}</a>`
+                      : ""
+                  }
                 </div>`
               : ""
           }
@@ -662,6 +671,11 @@
         <p style="margin:0;color:var(--text-secondary);font-size:0.92rem;">${post.excerpt}</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto;">
           <button type="button" class="btn btn-outline btn-sm" data-read-post="${post.id}">Read Editorial Guide</button>
+          ${
+            post.readMoreUrl
+              ? `<a href="${post.readMoreUrl}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-outline btn-sm">${post.readMoreLabel || "Read More"}</a>`
+              : ""
+          }
           ${
             post.buyNowUrl
               ? `<a href="${post.buyNowUrl}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-primary btn-sm">${post.buyNowLabel || "Buy Now"}</a>`
