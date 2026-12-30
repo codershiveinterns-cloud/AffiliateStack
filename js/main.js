@@ -625,7 +625,7 @@
             post.buyNowUrl
               ? `<div class="disclosure-banner">
                   <strong>Affiliate Link Disclosure:</strong>
-                  <span>Clicking Buy Now redirects to the official 2Checkout storefront for this product. We may earn a commission at no extra cost to you.</span>
+                  <span>${post.disclosureText || "Clicking Buy Now redirects to the official 2Checkout storefront for this product. We may earn a commission at no extra cost to you."}</span>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
                   <a href="${post.buyNowUrl}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-primary btn-lg">${post.buyNowLabel || "Buy Now"}</a>

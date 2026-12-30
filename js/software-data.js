@@ -1165,6 +1165,25 @@ const DEMO_REVIEWS = [
 
 const BLOG_POSTS = [
   {
+    id: "movavi-video-editor-cj-offer",
+    slug: "movavi-video-editor-cj-offer",
+    category: "Video Editing Software · CJ Product",
+    readTime: "4 min read",
+    published: "2026-12-30",
+    title: "Movavi Video Editor (55% Off Annual Subscription) – CJ Product Link",
+    excerpt: "Create festive videos, holiday greetings, and social clips with Movavi Video Editor. Grab 55% off the annual subscription via this CJ affiliate product link.",
+    image: "assets/images/blog-movavi-video-editor.jpg",
+    buyNowUrl: "https://www.jdoqocy.com/click-101968050-17410483",
+    buyNowLabel: "Read More",
+    disclosureText: "Clicking Read More opens this CJ Affiliate product link for Movavi Video Editor in a new tab. We may earn a commission at no extra cost to you.",
+    relatedIds: [],
+    sections: [
+      "Movavi Video Editor helps creators and beginners put together polished videos quickly, including holiday greeting projects, festive frames, animated titles, stickers, and social-ready edits.",
+      "This seasonal promotion highlights 55% off the Movavi Video Editor Annual Subscription, making it easier to edit year-end highlights, Happy Holidays clips, and everyday video content.",
+      "Note: This listing uses a CJ Affiliate product link. Click Read More below to open the offer page in a new tab."
+    ]
+  },
+  {
     id: "wise-care-365-pro-guide",
     slug: "wise-care-365-pro-guide",
     category: "PC Optimization & Utilities",
